@@ -34,7 +34,12 @@ public class OBF {
             if (part.startsWith("//") || part.startsWith("/*")) {
                 part = " ";
             } else if (part.equals(name)) {
-                part = newName;
+                String before = source.substring(0, matcher.start()).stripTrailing();
+                String after = source.substring(matcher.end()).stripLeading();
+                // не трогаем чужие поля, вызовы и объявления методов
+                if (!before.endsWith(".") && !after.startsWith("(")) {
+                    part = newName;
+                }
             }
             matcher.appendReplacement(result, Matcher.quoteReplacement(part));
         }
